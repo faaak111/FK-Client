@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'FK_Client_Android_0_1.zip'
+      - 'FK_Client_Android_0_2.zip'
       - '.github/workflows/build.yml'
 
 permissions:

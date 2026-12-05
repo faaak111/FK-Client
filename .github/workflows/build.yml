@@ -1,39 +1,48 @@
-name: FK Native Engine 0.5
+name: FK Native Engine 0.6
+
 on:
   workflow_dispatch:
   push:
     paths:
-      - 'FK_Client_Android_0_5.zip'
+      - 'FK_Client_Android_0_6.zip'
       - '.github/workflows/build.yml'
+
 permissions:
   contents: read
+
 jobs:
   android:
     runs-on: ubuntu-24.04
+
     steps:
       - uses: actions/checkout@v4
-      - name: Extraer proyecto FK 0.5
-        run: unzip -q FK_Client_Android_0_5.zip -d proyecto
+
+      - name: Extraer proyecto FK 0.6
+        run: unzip -q FK_Client_Android_0_6.zip -d proyecto
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
+
       - uses: android-actions/setup-android@v4
         with:
           packages: 'platform-tools platforms;android-35 build-tools;34.0.0 ndk;27.2.12479018 cmake;3.22.1'
           log-accepted-android-sdk-licenses: false
+
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+
       - name: Compilar APK con motor FK
         run: |
           gradle -p proyecto --no-daemon :app:assembleDebug
           mkdir -p salida
-          cp proyecto/app/build/outputs/apk/debug/app-debug.apk salida/FKClient-0.5.apk
-          unzip -l salida/FKClient-0.5.apk | grep 'lib/arm64-v8a/libfkengine.so'
+          cp proyecto/app/build/outputs/apk/debug/app-debug.apk salida/FKClient-0.6.apk
+          unzip -l salida/FKClient-0.6.apk | grep 'lib/arm64-v8a/libfkengine.so'
+
       - uses: actions/upload-artifact@v4
         with:
-          name: FKClient-Android-0.5
-          path: salida/FKClient-0.5.apk
+          name: FKClient-Android-0.6
+          path: salida/FKClient-0.6.apk
           if-no-files-found: error
-          
